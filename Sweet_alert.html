@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SweetAlert2 Showcase</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+
+/*=========================================
+        GOOGLE FONT
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/*=========================================
+        BODY
+=========================================*/
+
+body{
+
+    min-height:100vh;
+
+    padding:60px 40px;
+
+    background:#f7f7f4;
+
+    background-image:
+
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.9) 0%, transparent 28%),
+
+    radial-gradient(circle at 90% 10%, rgba(240,240,240,.9) 0%, transparent 30%),
+
+    radial-gradient(circle at 80% 90%, rgba(250,250,250,.9) 0%, transparent 35%);
+
+    color:#222;
+
+    overflow-x:hidden;
+
+}
+
+/*=========================================
+        CONTAINER
+=========================================*/
+
+.container{
+
+    width:100%;
+
+    max-width:1450px;
+
+    margin:auto;
+
+}
+
+/*=========================================
+        HEADER
+=========================================*/
+
+.heading{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+.heading h1{
+
+    font-size:54px;
+
+    font-weight:700;
+
+    color:#222;
+
+    letter-spacing:1px;
+
+    position:relative;
+
+    display:inline-block;
+
+    padding-bottom:15px;
+
+}
+
+/* Underline */
+
+.heading h1::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:0;
+
+    transform:translateX(-50%);
+
+    width:90px;
+
+    height:4px;
+
+    border-radius:50px;
+
+    background:#1f2937;
+
+}
+
+/* Subtitle */
+
+.heading p{
+
+    margin-top:20px;
+
+    font-size:18px;
+
+    color:#777;
+
+    letter-spacing:.5px;
+
+}
+
+/*=========================================
+        GRID
+=========================================*/
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:22px;
+
+}
+
+/*=========================================
+        BUTTON HOLDER
+=========================================*/
+
+.card{
+
+    background:transparent;
+
+    border:none;
+
+    text-align:center;
+
+    padding:12px;
+
+}
+
+/* Title */
+
+.card h3{
+
+    font-size:18px;
+
+    color:#333;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+    letter-spacing:.3px;
+
+}
+
+/*=========================================
+        SECTION ANIMATION
+=========================================*/
+
+.card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*=========================================
+        RESPONSIVE
+=========================================*/
+
+@media(max-width:900px){
+
+.heading h1{
+
+    font-size:42px;
+
+}
+
+.heading p{
+
+    font-size:16px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+body{
+
+    padding:30px 18px;
+
+}
+
+.heading{
+
+    margin-bottom:40px;
+
+}
+
+.heading h1{
+
+    font-size:34px;
+
+}
+
+.grid{
+
+    gap:18px;
+
+}
+
+}
+
+/*=========================================
+        PREMIUM BUTTON
+=========================================*/
+
+.btn{
+
+    position:relative;
+
+    width:100%;
+
+    height:62px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:18px;
+
+    background:#ffffff;
+
+    color:#222;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    letter-spacing:.4px;
+
+    overflow:hidden;
+
+    transition:.35s ease;
+
+    box-shadow:
+
+    0 8px 25px rgba(0,0,0,.08),
+
+    inset 0 1px 0 rgba(255,255,255,.9);
+
+}
+
+/* Top Shine */
+
+.btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.9),
+
+        transparent
+
+    );
+
+    transition:.8s;
+
+}
+
+/* Bottom Line */
+
+.btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:0;
+
+    transform:translateX(-50%);
+
+    width:0;
+
+    height:3px;
+
+    border-radius:20px;
+
+    background:#2563eb;
+
+    transition:.35s;
+
+}
+
+/* Hover */
+
+.btn:hover{
+
+    transform:
+
+    translateY(-8px)
+
+    scale(1.02);
+
+    box-shadow:
+
+    0 18px 35px rgba(0,0,0,.12);
+
+}
+
+/* Shine Animation */
+
+.btn:hover::before{
+
+    left:140%;
+
+}
+
+/* Bottom Border Grow */
+
+.btn:hover::after{
+
+    width:80%;
+
+}
+
+/* Click */
+
+.btn:active{
+
+    transform:
+
+    scale(.97);
+
+}
+
+/*=========================================
+        ICON CIRCLE EFFECT
+=========================================*/
+
+.btn span{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/*=========================================
+        CARD HOVER
+=========================================*/
+
+.card{
+
+    transition:.35s;
+
+}
+
+.card:hover h3{
+
+    color:#111;
+
+    transform:translateY(-2px);
+
+    transition:.35s;
+
+}
+
+/*=========================================
+        STAGGER EFFECT
+=========================================*/
+
+.card:nth-child(1){animation-delay:.05s;}
+.card:nth-child(2){animation-delay:.10s;}
+.card:nth-child(3){animation-delay:.15s;}
+.card:nth-child(4){animation-delay:.20s;}
+.card:nth-child(5){animation-delay:.25s;}
+.card:nth-child(6){animation-delay:.30s;}
+.card:nth-child(7){animation-delay:.35s;}
+.card:nth-child(8){animation-delay:.40s;}
+.card:nth-child(9){animation-delay:.45s;}
+.card:nth-child(10){animation-delay:.50s;}
+.card:nth-child(11){animation-delay:.55s;}
+.card:nth-child(12){animation-delay:.60s;}
+.card:nth-child(13){animation-delay:.65s;}
+.card:nth-child(14){animation-delay:.70s;}
+.card:nth-child(15){animation-delay:.75s;}
+.card:nth-child(16){animation-delay:.80s;}
+.card:nth-child(17){animation-delay:.85s;}
+.card:nth-child(18){animation-delay:.90s;}
+.card:nth-child(19){animation-delay:.95s;}
+.card:nth-child(20){animation-delay:1s;}
+
+/*=========================================
+        PREMIUM ACCENT STYLES
+=========================================*/
+
+.success .btn{
+    border-left:4px solid #22c55e;
+}
+
+.error .btn{
+    border-left:4px solid #ef4444;
+}
+
+.warning .btn{
+    border-left:4px solid #f59e0b;
+}
+
+.info .btn{
+    border-left:4px solid #3b82f6;
+}
+
+.question .btn{
+    border-left:4px solid #8b5cf6;
+}
+
+.confirm .btn{
+    border-left:4px solid #06b6d4;
+}
+
+.delete .btn{
+    border-left:4px solid #dc2626;
+}
+
+.toast .btn{
+    border-left:4px solid #10b981;
+}
+
+.input .btn{
+    border-left:4px solid #14b8a6;
+}
+
+.loading .btn{
+    border-left:4px solid #6366f1;
+}
+
+.html .btn{
+    border-left:4px solid #ec4899;
+}
+
+.image .btn{
+    border-left:4px solid #84cc16;
+}
+
+.login .btn{
+    border-left:4px solid #f97316;
+}
+
+.custom .btn{
+    border-left:4px solid #0ea5e9;
+}
+
+.timer .btn{
+    border-left:4px solid #9333ea;
+}
+
+/*=========================================
+        HOVER COLORS
+=========================================*/
+
+.success .btn:hover{
+    background:#f0fdf4;
+}
+
+.error .btn:hover{
+    background:#fef2f2;
+}
+
+.warning .btn:hover{
+    background:#fffbeb;
+}
+
+.info .btn:hover{
+    background:#eff6ff;
+}
+
+.question .btn:hover{
+    background:#f5f3ff;
+}
+
+.confirm .btn:hover{
+    background:#ecfeff;
+}
+
+.delete .btn:hover{
+    background:#fef2f2;
+}
+
+.toast .btn:hover{
+    background:#ecfdf5;
+}
+
+.input .btn:hover{
+    background:#f0fdfa;
+}
+
+.loading .btn:hover{
+    background:#eef2ff;
+}
+
+.html .btn:hover{
+    background:#fdf2f8;
+}
+
+.image .btn:hover{
+    background:#f7fee7;
+}
+
+.login .btn:hover{
+    background:#fff7ed;
+}
+
+.custom .btn:hover{
+    background:#f0f9ff;
+}
+
+.timer .btn:hover{
+    background:#faf5ff;
+}
+
+/*=========================================
+        HEADING ANIMATION
+=========================================*/
+
+.heading h1{
+
+    animation:slideDown .8s ease;
+
+}
+
+.heading p{
+
+    animation:fade .9s ease;
+
+}
+
+@keyframes slideDown{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/*=========================================
+        SCROLLBAR
+=========================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#efefef;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#cfcfcf;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#9d9d9d;
+
+}
+
+/*=========================================
+        SELECTION
+=========================================*/
+
+::selection{
+
+    background:#111;
+
+    color:#fff;
+
+}
+
+/*=========================================
+        RESPONSIVE
+=========================================*/
+
+@media(max-width:768px){
+
+.btn{
+
+    height:58px;
+
+    font-size:15px;
+
+}
+
+.card h3{
+
+    font-size:17px;
+
+}
+
+.heading h1{
+
+    font-size:36px;
+
+}
+
+.heading p{
+
+    font-size:15px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.btn{
+
+    height:56px;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="heading">
+
+<h1>SweetAlert2 Showcase</h1>
+
+<p>Professional Collection of Beautiful Sweet Alerts</p>
+
+</div>
+
+<div class="grid">
+
+<!-- ================= SUCCESS ================= -->
+
+<div class="card success">
+    <h3>Success Alert</h3>
+    <button class="btn" id="successBtn">Show Alert</button>
+</div>
+
+<!-- ================= ERROR ================= -->
+
+<div class="card error">
+    <h3>Error Alert</h3>
+    <button class="btn" id="errorBtn">Show Alert</button>
+</div>
+
+<!-- ================= WARNING ================= -->
+
+<div class="card warning">
+    <h3>Warning Alert</h3>
+    <button class="btn" id="warningBtn">Show Alert</button>
+</div>
+
+<!-- ================= INFO ================= -->
+
+<div class="card info">
+    <h3>Information Alert</h3>
+    <button class="btn" id="infoBtn">Show Alert</button>
+</div>
+
+<!-- ================= QUESTION ================= -->
+
+<div class="card question">
+    <h3>Question Alert</h3>
+    <button class="btn" id="questionBtn">Show Alert</button>
+</div>
+
+<!-- ================= CONFIRM ================= -->
+
+<div class="card confirm">
+    <h3>Confirmation</h3>
+    <button class="btn" id="confirmBtn">Show Alert</button>
+</div>
+
+<!-- ================= DELETE ================= -->
+
+<div class="card delete">
+    <h3>Delete Confirmation</h3>
+    <button class="btn" id="deleteBtn">Show Alert</button>
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div class="card toast">
+    <h3>Toast Notification</h3>
+    <button class="btn" id="toastBtn">Show Alert</button>
+</div>
+
+<!-- ================= INPUT ================= -->
+
+<div class="card input">
+    <h3>Text Input</h3>
+    <button class="btn" id="inputBtn">Show Alert</button>
+</div>
+
+<!-- ================= EMAIL ================= -->
+
+<div class="card input">
+    <h3>Email Input</h3>
+    <button class="btn" id="emailBtn">Show Alert</button>
+</div>
+
+<!-- ================= PASSWORD ================= -->
+
+<div class="card input">
+    <h3>Password Input</h3>
+    <button class="btn" id="passwordBtn">Show Alert</button>
+</div>
+
+<!-- ================= NUMBER ================= -->
+
+<div class="card input">
+    <h3>Number Input</h3>
+    <button class="btn" id="numberBtn">Show Alert</button>
+</div>
+
+<!-- ================= TEXTAREA ================= -->
+
+<div class="card input">
+    <h3>Textarea</h3>
+    <button class="btn" id="textareaBtn">Show Alert</button>
+</div>
+
+<!-- ================= FILE ================= -->
+
+<div class="card input">
+    <h3>File Upload</h3>
+    <button class="btn" id="fileBtn">Show Alert</button>
+</div>
+
+<!-- ================= LOADING ================= -->
+
+<div class="card loading">
+    <h3>Loading</h3>
+    <button class="btn" id="loadingBtn">Show Alert</button>
+</div>
+
+<!-- ================= HTML ================= -->
+
+<div class="card html">
+    <h3>HTML Alert</h3>
+    <button class="btn" id="htmlBtn">Show Alert</button>
+</div>
+
+<!-- ================= IMAGE ================= -->
+
+<div class="card image">
+    <h3>Image Alert</h3>
+    <button class="btn" id="imageBtn">Show Alert</button>
+</div>
+
+<!-- ================= TIMER ================= -->
+
+<div class="card timer">
+    <h3>Timer Alert</h3>
+    <button class="btn" id="timerBtn">Show Alert</button>
+</div>
+
+<!-- ================= LOGIN ================= -->
+
+<div class="card login">
+    <h3>Login Form</h3>
+    <button class="btn" id="loginBtn">Show Alert</button>
+</div>
+
+<!-- ================= CUSTOM ================= -->
+
+<div class="card custom">
+    <h3>Custom Theme</h3>
+    <button class="btn" id="customBtn">Show Alert</button>
+</div>
+
+<!-- ================= POSITION ================= -->
+
+<div class="card custom">
+    <h3>Top Toast</h3>
+    <button class="btn" id="positionBtn">Show Alert</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+// ================= SUCCESS =================
+
+document.getElementById("successBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        icon: "success",
+        title: "Success!",
+        text: "Data saved successfully.",
+        confirmButtonColor: "#2563eb"
+    });
+
+});
+
+// ================= ERROR =================
+
+document.getElementById("errorBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Something went wrong!",
+        confirmButtonColor: "#dc2626"
+    });
+
+});
+
+// ================= WARNING =================
+
+document.getElementById("warningBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        icon: "warning",
+        title: "Warning!",
+        text: "Please check your input.",
+        confirmButtonColor: "#d97706"
+    });
+
+});
+
+// ================= INFO =================
+
+document.getElementById("infoBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        icon: "info",
+        title: "Information",
+        text: "This is an information message.",
+        confirmButtonColor: "#2563eb"
+    });
+
+});
+
+// ================= QUESTION =================
+
+document.getElementById("questionBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        icon: "question",
+        title: "Are you sure?",
+        text: "Do you want to continue?",
+        confirmButtonColor: "#7c3aed"
+    });
+
+});
+
+// ================= CONFIRM =================
+
+document.getElementById("confirmBtn").addEventListener("click", () => {
+
+    Swal.fire({
+
+        title: "Are you sure?",
+        text: "You won't be able to undo this!",
+        icon: "warning",
+
+        showCancelButton: true,
+
+        confirmButtonText: "Yes",
+
+        cancelButtonText: "Cancel",
+
+        confirmButtonColor: "#2563eb",
+
+        cancelButtonColor: "#ef4444"
+
+    }).then((result)=>{
+
+        if(result.isConfirmed){
+
+            Swal.fire({
+                icon:"success",
+                title:"Done!",
+                text:"Action completed successfully."
+            });
+
+        }
+
+    });
+
+});
+
+// ================= DELETE =================
+
+document.getElementById("deleteBtn").addEventListener("click", () => {
+
+    Swal.fire({
+
+        title:"Delete Record?",
+
+        text:"This action cannot be undone.",
+
+        icon:"warning",
+
+        showCancelButton:true,
+
+        confirmButtonText:"Delete",
+
+        confirmButtonColor:"#dc2626",
+
+        cancelButtonColor:"#64748b"
+
+    }).then((result)=>{
+
+        if(result.isConfirmed){
+
+            Swal.fire({
+
+                icon:"success",
+
+                title:"Deleted!",
+
+                text:"Record deleted successfully."
+
+            });
+
+        }
+
+    });
+
+});
+
+// ================= TOAST =================
+
+document.getElementById("toastBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+toast:true,
+
+position:"top-end",
+
+icon:"success",
+
+title:"Login Successful",
+
+showConfirmButton:false,
+
+timer:3000,
+
+timerProgressBar:true
+
+});
+
+});
+
+// ================= TEXT INPUT =================
+
+document.getElementById("inputBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"Enter Your Name",
+
+input:"text",
+
+inputPlaceholder:"Your Name",
+
+showCancelButton:true,
+
+confirmButtonText:"Submit"
+
+}).then((result)=>{
+
+if(result.value){
+
+Swal.fire({
+
+icon:"success",
+
+title:"Welcome",
+
+text:`Hello ${result.value}`
+
+});
+
+}
+
+});
+
+});
+
+// ================= EMAIL =================
+
+document.getElementById("emailBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"Email Address",
+
+input:"email",
+
+inputPlaceholder:"example@gmail.com",
+
+showCancelButton:true
+
+});
+
+});
+
+// ================= PASSWORD =================
+
+document.getElementById("passwordBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"Enter Password",
+
+input:"password",
+
+inputPlaceholder:"Password",
+
+showCancelButton:true
+
+});
+
+});
+
+// ================= NUMBER INPUT =================
+
+document.getElementById("numberBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        title: "Enter Your Age",
+        input: "number",
+        inputPlaceholder: "18",
+        confirmButtonColor: "#2563eb"
+    });
+
+});
+
+// ================= TEXTAREA =================
+
+document.getElementById("textareaBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        title: "Feedback",
+        input: "textarea",
+        inputPlaceholder: "Write your feedback here...",
+        confirmButtonColor: "#2563eb"
+    });
+
+});
+
+// ================= FILE =================
+
+document.getElementById("fileBtn").addEventListener("click", () => {
+
+    Swal.fire({
+        title: "Upload Image",
+        input: "file",
+        inputAttributes: {
+            accept: "image/*"
+        }
+    });
+
+});
+
+// ================= LOADING =================
+
+document.getElementById("loadingBtn").addEventListener("click", () => {
+
+    Swal.fire({
+
+        title: "Loading...",
+
+        text: "Please wait",
+
+        allowOutsideClick: false,
+
+        didOpen: () => {
+
+            Swal.showLoading();
+
+        }
+
+    });
+
+    setTimeout(() => {
+
+        Swal.fire({
+
+            icon: "success",
+
+            title: "Completed!",
+
+            text: "Process Finished."
+
+        });
+
+    },3000);
+
+});
+
+// ================= HTML ALERT =================
+
+document.getElementById("htmlBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"<strong>HTML Example</strong>",
+
+icon:"info",
+
+html:`
+
+<h2 style="color:#2563eb;">Welcome 🚀</h2>
+
+<p>This alert supports <b>HTML</b>.</p>
+
+<ul style="text-align:left">
+
+<li>HTML Tags</li>
+
+<li>Lists</li>
+
+<li>Custom Design</li>
+
+</ul>
+
+`
+
+});
+
+});
+
+// ================= IMAGE ALERT =================
+
+document.getElementById("imageBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"Beautiful Landscape",
+
+imageUrl:"https://picsum.photos/500/300",
+
+imageWidth:450,
+
+imageHeight:260,
+
+imageAlt:"Random Image"
+
+});
+
+});
+
+// ================= TIMER =================
+
+document.getElementById("timerBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"Auto Closing...",
+
+timer:5000,
+
+timerProgressBar:true,
+
+showConfirmButton:false
+
+});
+
+});
+
+// ================= LOGIN FORM =================
+
+document.getElementById("loginBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"Login",
+
+html:`
+
+<input id="swal-email"
+
+class="swal2-input"
+
+placeholder="Email">
+
+<input
+
+type="password"
+
+id="swal-password"
+
+class="swal2-input"
+
+placeholder="Password">
+
+`,
+
+confirmButtonText:"Login",
+
+focusConfirm:false,
+
+preConfirm:()=>{
+
+return{
+
+email:document.getElementById("swal-email").value,
+
+password:document.getElementById("swal-password").value
+
+};
+
+}
+
+}).then((result)=>{
+
+if(result.isConfirmed){
+
+Swal.fire({
+
+icon:"success",
+
+title:"Login Successful",
+
+text:`Welcome ${result.value.email}`
+
+});
+
+}
+
+});
+
+});
+
+// ================= CUSTOM THEME =================
+
+document.getElementById("customBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+title:"Custom Theme",
+
+text:"Modern Dark Style",
+
+background:"#0f172a",
+
+color:"#ffffff",
+
+confirmButtonColor:"#2563eb",
+
+backdrop:`
+
+rgba(15,23,42,0.7)
+
+`
+
+});
+
+});
+
+// ================= POSITION ALERT =================
+
+document.getElementById("positionBtn").addEventListener("click", () => {
+
+Swal.fire({
+
+position:"top-end",
+
+icon:"success",
+
+title:"Saved Successfully",
+
+showConfirmButton:false,
+
+timer:2000,
+
+toast:true
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
